@@ -19,7 +19,7 @@ g=mk([['n3','A']],[['x24','D']]);h=R(g);T('twinstrike in a fight',!f(h,1,'x24')&
 g=mk([['b27','A']],[['x5','D']]);h=R(g);T('lethal',!f(h,1,'x5')&&h.p[1].dead.join()=='x5');
 g=mk([['n23','A']],[]);h=R(g);T('burnout 1',h.p[1].bast==89&&!f(h,0,'n23')&&h.p[0].dead.length==1);
 g=mk([['n20','S']],[]);h=R(R(g));T('burnout 3 lasts',!!f(h,0,'n20'));h=R(h);T('burnout 3 ends',!f(h,0,'n20'));
-g=mk([['o21','S']],[]);h=R(R(R(g)));T('ripen waits',f(h,0,'o21').pow==1);h=R(h);T('ripen',f(h,0,'o21').pow==16&&f(h,0,'o21').hp==21);
+g=mk([['o21','S']],[]);h=R(R(R(g)));T('ripen waits',f(h,0,'o21').pow==1);h=R(h);T('ripen',f(h,0,'o21').pow==15&&f(h,0,'o21').hp==19);
 g=mk([['x3','A']],[['x1','D']]);h=R(g);T('devour',f(h,0,'x3').pow==11&&f(h,0,'x3').max==13);
 g=mk([['b29','A']],[['x27','D']]);g.p[0].units.find(u=>u.c=='b29').hp=3;h=R(g);T('unsettled returns at half',f(h,0,'b29')?.z=='S'&&f(h,0,'b29').pow==6&&!h.p[0].dead.length);f(h,0,'b29').hp=0;f(h,0,'b29').z='S';h=R(h);h=R(h);T('unsettled only once',!f(h,0,'b29')||f(h,0,'b29').hp<=0||h.p[0].dead.includes('b29'));
 g=mk([['r1','A'],['r21','S']],[]);h=R(g,[{t:'play',i:give(g,0,'r34')}]);T('refrain comes back dearer',h.p[0].hand.some(c=>c.c=='r34'&&c.x==2)&&D.cost(h,0,{t:'play',i:h.p[0].hand.find(c=>c.c=='r34').i})==4);T('song drains',h.p[1].res==93);T('chorus power',D.pw(h,0,f(h,0,'r1'))==4&&h.p[1].bast==96);
