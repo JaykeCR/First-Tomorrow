@@ -7,7 +7,7 @@ def img(r):
     if n in have: return r.continue_()
     k=[f for f in pool if f[0]==n[0]] or pool
     r.fulfill(path=R+'/img/'+k[hash(n)%len(k)])
-want=sys.argv[1].split(',');W,H=(390,844) if 'm' in sys.argv[2:] else (1440,900);full='full' in sys.argv
+want=sys.argv[1].split(',');W,H=(390,844) if 'm' in sys.argv[2:] else (1040,900) if 't' in sys.argv[2:] else (1440,900);full='full' in sys.argv
 try:
   with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']);g=b.new_page(viewport={'width':W,'height':H});er=[];g.on('pageerror',lambda e:er.append(str(e)))
