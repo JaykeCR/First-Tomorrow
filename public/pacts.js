@@ -1,0 +1,33 @@
+// Cards of two peoples: flavour, and how each pair came to share a fire.
+Object.assign(FLAVOR,{
+nr1:'She learned the first half of her style in the Court and the second half from the woman who beat her.',nr2:'Heat a glass slowly and nothing happens. Heat it all at once and everybody turns around.',nr3:'The Court brought the light and the Choir brought the key of D. Neither side had planned on it being beautiful.',
+nt1:'The boiler does sixty. The knight has asked several times how to make it do less.',nt2:'It makes a barrel of clean water every hour. On a bright day it can also set fire to a barn.',nt3:'The Tidewrights built the engine and the Court painted the face. The face was the expensive part.',
+no1:'Ash is the best soil there is. She wishes people would stop making so much of it for her.',no2:'“You light that end,” said the old man, “and I will stand here and be sad about it.”',no3:'It turns to follow the sun, and the sun has not moved in nine hundred years, so mostly it stares.',
+nk1:'The glass panels are for signalling. They are also for making sure everyone is looking.',nk2:'Every sentry knows the rule about never looking at the sun. The Kiteborn know that rule too.',nk3:'Born in a balloon over Aurelie. Both peoples claim her, and she has invoiced them for it.',
+nb1:'Every bond pays out when the war is won. Nobody at the stall will say which side has to win it.',nb2:'The insurance covered fire. It covered fire extremely well.',nb3:'The Court gave him the armor on credit. He has never missed a payment, and he collects for others.',
+rt1:'They go out ahead of the pumps. If the ice sings back, they stop hitting it.',rt2:'Forty barges, one night, not a shot fired. The Choir held the note and the lockmen held the lantern.',rt3:'She went down to find what was ringing. She now rings it on purpose, twice a day, so the boats know where home is.',
+ro1:'The fruit only ripens below freezing. It tastes of apples and of being eight years old.',ro2:'Both peoples keep the longest night awake. It is the only holiday they share, so they do it properly.',ro3:'The Choir says he is the winter. The Orchard says he is a deer. He has let them argue for six hundred years.',
+rk1:'Hail falls. He does it on purpose.',rk2:'The report said the enemy flank had been “relocated by weather”.',rk3:'On the ground they are forty voices. Up there the wind joins in, and nobody has ever counted that.',
+rb1:'He sings for anyone who can pay, and for a few who could not. The Bank does not know about the few.',rb2:'The Choir holds you still. The Bank reads out the balance. It is all very calm.',rb3:'She owns half of the Bank and has not spoken at a meeting since the founding. The minutes list her as “in agreement”.',
+to1:'Three ditches, two valves and one patient woman. The valley was gravel when she started.',to2:'The engineers gave it two sluice gates. It grew the teeth by itself.',to3:'Half the workshop calls it a machine that fruits. The other half calls it a tree that needs oiling.',
+tk1:'He will check your ropes three times. He only ever fell once, and he fell a very long way.',tk2:'Soup, rope, boots, more soup. The crates always land upright, which the Tidewrights consider the real invention.',tk3:'It was meant to carry forty people. There are ninety aboard, a piano, and a family of rats that pays rent.',
+tb1:'“Everything down here is worth something to somebody. You, for instance, are mostly iron.”',tb2:'It served eleven years and was thanked by name before they opened the panel.',tb3:'His ship went down with all the records. He found it was quieter down there, and finished the audit.',
+ok1:'It lets go when the wind is right. How it knows is a question it finds very funny.',ok2:'The Orchard had never left the ground before. It took one look around and asked if they could go again.',ok3:'The Kiteborn needed somewhere to land. The tree had been hoping for company.',
+ob1:'She plants one for everybody. In spring they all turn to look at her, and she says good morning.',ob2:'Everything the Orchard grows, the Orchard owes. Once a year somebody comes for it with a scythe and a receipt.',ob3:'They buried a king and planted a tree on him. The tree grew up with opinions about the succession.',
+kb1:'The Bank calls it an unregistered transfer. The Kiteborn call it Tuesday.',kb2:'The road is free. The sky above the road is where they get you.',kb3:'She lends to people nobody can catch, at rates nobody can believe, and she always knows which way the wind took them.'});
+const PACT={
+NR:'They have fought over the same forty miles for nine hundred years. Then a glass wall and a choir ended up in the same blizzard, and somebody noticed that ice breaks better when you warm it first.',
+NT:'The Court has all the light in the world and nothing to drink. The Tidewrights have all the water and nowhere to see it. The first contract between them was one line long.',
+NO:'Every farmer burns the old field before planting the new one. The Court is very good at the first half.',
+NK:'You cannot see a kite when it flies out of the sun. The Kiteborn had always known this. The Court owned the sun.',
+NB:'Glass armor costs more than a village. The Bank has never once asked the Court to pay it all back, and the Court has started to wonder why.',
+RT:'A canal that freezes is a wall. It took both peoples a century of blaming each other for the ice before one of them called it a plan.',
+RO:'The coldest wood on the Line is kept by singers and gardeners together. Nothing in it hurries, and nothing in it has ever been taken.',
+RK:'The Kiteborn ride the storm. The Choir taught it to sing. People who have heard it coming say the tune is quite pretty.',
+RB:'Somebody has to sing at funerals, and somebody has to read the will. They found they were always meeting at the same graves.',
+TO:'Pipe water to a dry field and you get wheat. Pipe water to the Hollow Orchard and you get volunteers.',
+TK:'The Tidewrights build it heavy, the Kiteborn insist that it fly, and what comes out of the argument usually does.',
+TB:'Nothing is thrown away in the salvage yards on Bank Street. Every part has a price, a shelf and a former owner.',
+OK:'A dandelion will cross a continent if it gets a decent wind. The Kiteborn have a decent wind.',
+OB:'The Bank takes the bones and the Orchard takes the ground around them. Neither has ever felt cheated.',
+KB:'Goods that go by road pay a toll. Goods that go over the road at night pay Sallow Wick, who charges less and does not write it down.'};
