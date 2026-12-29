@@ -26,17 +26,17 @@ o('n7','Burning Glass',1,1,'Deal 14 damage to a unit in Camp.',{tg:'e',z:'S',go:
 o('n8','High Noon',2,4,'Deal 7 damage to every enemy unit in Guard.',{go:(g,p)=>g.p[foe(p)].units.filter(x=>x.z=='D').forEach(x=>hurt(g,foe(p),x,7))});
 s('n9','Lens Tower',1,3,'End of turn: deal 3 damage to the enemy bastion. Priority: deal 6 instead.',{end:(g,p)=>bast(g,foe(p),g.init==p?-6:-3)});
 u('r1','Thin Voice',1,1,3,7,2,'Skyhook','+1 power for each order you have given this battle, up to 6.',{pb:(g,p)=>Math.min(6,g.p[p].oc)});
-u('r2','Frost Cantor',1,2,4,9,3,'','Ability (2 supply): chill a unit.',{ab:{cost:2,tg:'e',z:'ADS',go:(g,p,m,t)=>chill(g,foe(p),t)}});
+u('r2','Frost Cantor',1,2,4,9,3,'','Ability (3 supply): chill a unit.',{ab:{cost:3,tg:'e',z:'ADS',go:(g,p,m,t)=>chill(g,foe(p),t)}});
 u('r3','Hushwalker',1,3,9,9,5,'Shroud','');
 u('r4','Icebound Choirmaster',2,4,9,14,7,'','On arrival: the enemy loses 6 resolve.',{enter:(g,p)=>resv(g,foe(p),-6)});
-u('r5','Glacier That Listens',2,5,6,28,11,'Bulwark','+3 power for each order you have given this battle, up to 15.',{pb:(g,p)=>Math.min(15,3*g.p[p].oc)});
+u('r5','Glacier That Listens',2,5,6,26,11,'Bulwark','+3 power for each order you have given this battle, up to 15.',{pb:(g,p)=>Math.min(15,3*g.p[p].oc)});
 u('r6','Mother Vesper',3,5,10,19,9,'','End of turn: the enemy loses 3 resolve.',{uq:1,end:(g,p)=>resv(g,foe(p),-3)});
 o('r7','Held Breath',1,2,'Chill a unit in Raid and deal 6 damage to it.',{tg:'e',z:'A',go:(g,p,t)=>{chill(g,foe(p),t);hurt(g,foe(p),t,6)}});
 o('r8','The Long Night',2,5,'Chill the first three enemy units in Raid.',{go:(g,p)=>g.p[foe(p)].units.filter(x=>x.z=='A').slice(0,3).forEach(x=>chill(g,foe(p),x))});
 s('r9','Silent Organ',1,2,'End of turn: if the enemy has more Raid units than you, they lose 4 resolve.',{end:(g,p)=>{if(cnt(g,foe(p),'A')>cnt(g,p,'A'))resv(g,foe(p),-4)}});
 u('t1','Valve Runner',1,1,3,5,2,'Salvage','');
 u('t2','Brinehull',1,2,6,9,3,'Armor2','Ability (3 supply), once a battle: +5 power, +5 health and Breach.',{ab:{cost:3,once:1,go:(g,p,m)=>{buff(g,p,m,5,5);gain(m,'Breach')}}});
-u('t3','Pump Foreman',1,3,8,12,5,'','End of turn: if in Camp, gain 1 extra supply next turn.',{end:(g,p,m)=>{if(m.z=='S'){g.p[p].bonus++;say(g,'Pump Foreman primes 1 extra supply.',p,m.i)}}});
+u('t3','Pump Foreman',1,3,8,13,5,'','End of turn: if in Camp, gain 1 extra supply next turn.',{end:(g,p,m)=>{if(m.z=='S'){g.p[p].bonus++;say(g,'Pump Foreman primes 1 extra supply.',p,m.i)}}});
 u('t4','Harpoon Engine',1,4,10,11,7,'Skyhook Armor2','On arrival: drag the first enemy unit in Camp into their Guard and deal 5 damage to it.',{enter:(g,p)=>{const e=foe(p),t=IN(g,e,'S')[0];if(t){if(cnt(g,e,'D')<7)shift(g,e,t,'D');hurt(g,e,t,5)}}});
 u('t5','Dredge Leviathan',2,7,15,28,14,'Armor3','+1 power for each card in your hand.',{pb:(g,p)=>g.p[p].hand.length});
 u('t6','Ondine Marl',3,5,10,17,9,'','Your other units have +2 armor.',{uq:1});
@@ -55,9 +55,9 @@ s('o9','Mother Stump',2,3,'End of turn: grow a 3 / 4 Shoot in Camp.',{end:(g,p)=
 u('k1','Kite Scout',1,1,3,3,1,'Aloft','');
 u('k2','Ribbon Dancer',1,2,4,6,3,'Swift Twinstrike','');
 u('k3','Stormkite Lancer',1,3,6,7,4,'Aloft','When it strikes the bastion, it gains +2 power.',{hit:(g,p,m)=>buff(g,p,m,2,0)});
-u('k4','Signal Flyer',1,3,5,8,4,'Aloft','On arrival: your other units gain +1 power and +1 health.',{enter:(g,p,m)=>g.p[p].units.forEach(x=>{if(x!=m&&x.z!='C')buff(g,p,x,1,1)})});
+u('k4','Signal Flyer',1,3,5,7,4,'Aloft','On arrival: your other units gain +1 power and +1 health.',{enter:(g,p,m)=>g.p[p].units.forEach(x=>{if(x!=m&&x.z!='C')buff(g,p,x,1,1)})});
 u('k5','Thunder Barge',2,6,14,20,11,'Aloft Breach','');
-u('k6','Sable Wren',3,4,8,9,7,'Aloft Swift','When she strikes the bastion, draw a card.',{uq:1,hit:(g,p)=>draw(g,p,1)});
+u('k6','Sable Wren',3,4,8,8,7,'Aloft Swift','When she strikes the bastion, draw a card.',{uq:1,hit:(g,p)=>draw(g,p,1)});
 o('k7','Cut the Line',1,2,'Deal 9 damage to a unit in Raid, or 15 if it is Aloft.',{tg:'e',z:'A',go:(g,p,t)=>hurt(g,foe(p),t,has(t,'Aloft')?15:9)});
 o('k8','Rising Air',2,3,'This turn your Raid units have +3 power and Aloft.',{go:(g,p)=>g.p[p].units.forEach(x=>{if(x.z=='A'){x.tp+=3;x.ta=1;say(g,nm(x)+' takes to the air.',p,x.i,'up')}})});
 s('k9','Wind Shrine',1,2,'End of turn: your Raid units gain +1 power. Priority: +2 instead.',{end:(g,p)=>g.p[p].units.forEach(x=>{if(x.z=='A')buff(g,p,x,g.init==p?2:1,0)})});
@@ -99,7 +99,7 @@ o('n35','Break the Windows',3,5,'Destroy every enemy site and deal 8 damage to t
 s('n36','Signal Pyre',1,2,'End of turn: deal 5 damage to a random enemy unit in Camp.',{end:(g,p)=>{const t=RU(g,IN(g,foe(p),'S'));if(t)hurt(g,foe(p),t,5)}});
 s('n37','Hall of Panes',2,3,'End of turn: deal 3 damage to the enemy bastion for each of your units in Raid.',{end:(g,p)=>{const n=cnt(g,p,'A');if(n)bast(g,foe(p),-3*n)}});
 // Rime Choir
-u('r20','Icicle Acolyte',1,1,5,7,2,'Hush','');
+u('r20','Icicle Acolyte',1,1,4,7,2,'Hush','');
 u('r21','Lantern Novice',1,1,3,8,1,'','When you give an order, the enemy loses 1 resolve.',{song:(g,p)=>resv(g,foe(p),-1)});
 u('r22','Snowblind Stalker',1,2,8,8,3,'Shroud','');
 u('r23','Choir Shield',1,2,5,15,3,'Bulwark','');
@@ -167,7 +167,7 @@ u('k27','Storm Petrel',1,3,7,7,4,'Aloft Dive2','');
 u('k28','Grapple Crew',1,4,11,11,6,'','On arrival: drive the first enemy unit in Guard back to Camp.',{enter:(g,p)=>{const t=RU1(g,IN(g,foe(p),'D'));if(t)push(g,foe(p),t)}});
 u('k29','Lightning Rider',2,4,12,10,6,'Aloft Breach','');
 u('k30','Sky Whale',2,7,15,26,12,'Aloft','On arrival: three Kite Scouts arrive in Camp.',{enter:(g,p)=>grow(g,p,'k1',3)});
-u('k31','Old Contrary',3,6,13,13,10,'Aloft Swift Dive2','',{uq:1});
+u('k31','Old Contrary',3,6,13,14,10,'Aloft Swift Dive2','',{uq:1});
 o('k32','Tailwind',1,1,'This turn one of your units has +4 power and Aloft.',{tg:'m',z:'ADS',go:(g,p,t)=>{t.tp+=4;t.ta=1;say(g,nm(t)+' catches the wind.',p,t.i,'up',[4,0])}});
 o('k33','Scatter',1,1,'Drive a unit in Guard back to Camp.',{kw:['Quick'],tg:'e',z:'D',go:(g,p,t)=>push(g,foe(p),t)});
 o('k34','Lightning Strike',1,3,'Deal 11 damage to a unit in Raid or Camp.',{tg:'e',z:'AS',go:(g,p,t)=>hurt(g,foe(p),t,11)});
@@ -199,16 +199,16 @@ u('x21','Ditch Digger',0,1,3,8,2,'','On arrival: turn over your top card. A unit
 u('x22','Road Warden',0,2,7,7,3,'Vanguard2','');
 u('x23','Field Surgeon',0,2,4,10,3,'','End of turn: heal your units in her zone by 3.',{end:(g,p,m)=>g.p[p].units.forEach(x=>{if(x.z==m.z&&x.hp<x.max&&x.hp>0){x.hp=Math.min(x.max,x.hp+3);say(g,nm(x)+' heals 3.',p,x.i,'heal',3)}})});
 u('x24','Hired Pikes',0,3,8,10,4,'Skyhook','');
-u('x25','Line Scouts',0,3,9,8,4,'Swift','');
+u('x25','Line Scouts',0,3,8,8,4,'Swift','');
 u('x26','Quarry Giant',0,5,20,19,9,'','On arrival: discard a random card.',{enter:(g,p)=>toss(g,p)});
 u('x27','Siege Tower',0,6,18,21,11,'Breach','');
 u('x28','Issa Tarn, Keeper',0,2,4,9,4,'','On arrival: draw 2 cards.',{uq:1,enter:(g,p)=>draw(g,p,2)});
 o('x29','Supply Cart',0,1,'You gain 2 extra supply next turn.',{go:(g,p)=>prime(g,p,2)});
 o('x30','Rally',0,1,'You gain 12 resolve.',{go:(g,p)=>resv(g,p,12)});
-s('x31','Watchtower',0,1,'End of turn: your units in Guard gain +1 health. Reply: +2 power and +2 health instead.',{end:(g,p)=>IN(g,p,'D').forEach(x=>g.init==p?buff(g,p,x,0,1):buff(g,p,x,2,2))});
+s('x31','Watchtower',0,1,'End of turn: your units in Guard gain +1 health. Reply: +1 power and +2 health instead.',{end:(g,p)=>IN(g,p,'D').forEach(x=>g.init==p?buff(g,p,x,0,1):buff(g,p,x,1,2))});
 // ==== cards of two peoples. the third value lists the captains needed, one letter each ====
 u('nr1','Meltwater Duelist','NR',3,10,12,4,'','On arrival: deal 5 damage to every chilled enemy unit.',{enter:(g,p)=>IN(g,foe(p),'ADS').forEach(x=>{if(x.fz)hurt(g,foe(p),x,5)})});
-o('nr2','Thermal Shock','NNR',2,'Deal 10 damage to a unit. If it is chilled, destroy it instead.',{tg:'e',z:'ADS',go:(g,p,t)=>t.fz?kill(g,foe(p),t):hurt(g,foe(p),t,10)});
+o('nr2','Thermal Shock','NNR',3,'Deal 10 damage to a unit. If it is chilled, destroy it instead.',{tg:'e',z:'ADS',go:(g,p,t)=>t.fz?kill(g,foe(p),t):hurt(g,foe(p),t,10)});
 u('nr3','Aurora Choir','NRR',5,11,19,9,'','End of turn: chill the first enemy unit in Raid, then deal 2 damage to every chilled enemy unit.',{end:(g,p)=>{const e=foe(p),t=RU1(g,IN(g,e,'A'));if(t)chill(g,e,t);IN(g,e,'ADS').forEach(x=>{if(x.fz)hurt(g,e,x,2)})}});
 u('nt1','Boiler Lancer','NT',3,10,10,5,'Breach Armor1','');
 s('nt2','Solar Still','NTT',2,'End of turn: if you have a unit in Raid, deal 3 damage to the enemy bastion. If you do not, gain 1 extra supply next turn.',{end:(g,p)=>{cnt(g,p,'A')?bast(g,foe(p),-3):prime(g,p,1)}});
@@ -254,14 +254,14 @@ o('kb2','Highway Toll','KBB',3,'Deal 7 damage to a unit in Raid or Guard. If tha
 u('kb3','Sallow Wick, Sky Broker','KKB',4,8,8,5,'Aloft Swift','When she strikes the bastion, the enemy loses 2 resolve and you gain 1 extra supply next turn.',{uq:1,hit:(g,p)=>{resv(g,foe(p),-2);prime(g,p,1)}});
 u('sh','Shoot',1,0,3,4,1,'','',{tok:1});C.sh.f='O';LIST.pop();
 // ---- what three captains stand for: one people gives a Creed, two give a Pact, anything else an Open Table
-const CREED={N:['High Sun','End of turn: if you have a unit in Raid, deal 2 damage to the enemy bastion.'],R:['The Long Breath','When you chill a unit, its owner loses 1 resolve.'],T:['Full Reservoir','Unspent supply carries over to your next turn, up to 3. Units you play from hand arrive with +2 health.'],O:['Everything Grows','End of turn: your weakest unit in Camp gains +1 power and +2 health.'],K:['On the Wind','Your units that cost 1 have Swift.'],B:['Everything Is Owed','When one of your units dies, the enemy loses 1 resolve.'],
-NR:['The Thaw','End of turn: every chilled enemy unit takes 5 damage.'],NT:['Steam and Glass','Your sites cost 1 less, and raising one draws a card and deals 3 damage to the enemy bastion.'],NO:['Burnt Ground','When one of your units dies, another random unit of yours gains +2 power.'],NK:['Out of the Sun','On turns you have priority, your units in Raid have +1 power.'],NB:['War Loans','When one of your units strikes the bastion, the enemy loses 4 resolve.'],
-RT:['Frozen Locks','Your units in Guard have +2 armor.'],RO:['Winterwood','End of turn: for each of your units in Guard, up to 5, the enemy loses 1 resolve and your bastion is repaired by 1.'],RK:['Cold Front','On turns the enemy has priority, a random enemy unit in Camp takes 3 damage at the end of the turn and is chilled.'],RB:['Last Rites','When an enemy unit dies, the enemy loses 2 more resolve.'],
-TO:['Irrigation','Units you play from hand arrive with +1 power and +1 health.'],TK:['Updraft Engines','Scouting costs 1 and refitting is free. Your Aloft units have +1 power and +1 armor.'],TB:['Collateral','When one of your units dies, you gain 1 resolve and 1 extra supply next turn, up to twice a turn.'],
+const CREED={N:['High Sun','End of turn: if you have a unit in Raid, deal 3 damage to the enemy bastion.'],R:['The Long Breath','When you chill a unit, its owner loses 1 resolve.'],T:['Full Reservoir','Unspent supply carries over to your next turn, up to 3. Units you play from hand arrive with +1 power and +2 health.'],O:['Everything Grows','End of turn: your weakest unit in Camp gains +2 power and +2 health.'],K:['On the Wind','Your units that cost 1 or 2 have Swift.'],B:['Everything Is Owed','When one of your units dies, the enemy loses 1 resolve.'],
+NR:['The Thaw','End of turn: every chilled enemy unit takes 4 damage.'],NT:['Steam and Glass','Your sites cost 1 less, and raising one draws a card and deals 4 damage to the enemy bastion.'],NO:['Burnt Ground','When one of your units dies, another random unit of yours gains +2 power.'],NK:['Out of the Sun','On turns you have priority, your units in Raid have +1 power.'],NB:['War Loans','When one of your units strikes the bastion, the enemy loses 4 resolve.'],
+RT:['Frozen Locks','Your units in Guard have +2 armor.'],RO:['Winterwood','End of turn: for each of your units in Guard, up to 4, the enemy loses 1 resolve and your bastion is repaired by 1.'],RK:['Cold Front','On turns the enemy has priority, a random enemy unit in Camp takes 2 damage at the end of the turn and is chilled.'],RB:['Last Rites','When an enemy unit dies, the enemy loses 2 more resolve.'],
+TO:['Irrigation','Units you play from hand arrive with +1 power and +2 health.'],TK:['Updraft Engines','Scouting costs 1 and refitting is free. Your Aloft units have +1 power and +1 armor.'],TB:['Collateral','When one of your units dies, you gain 1 resolve and 1 extra supply next turn, up to twice a turn.'],
 OK:['Thistle Season','End of turn: if you have units in Raid, Guard and Camp, grow a Shoot in Camp.'],OB:['Grave Soil','The first of your units to die each turn leaves a Shoot in Camp. Shoots do not count.'],KB:['The Night Run','The first time you strike the bastion each turn, you gain 1 extra supply next turn.'],
 Z:['Open Table','You start the battle with one extra card and 2 extra supply on the first turn.']};
 const creed=caps=>{const k='NRTOKB'.split('').filter(f=>purity(caps)[f]);return!k.length||k.length>2?'Z':k.join('')},cr=(g,p)=>g.p[p].cr;
-const cc=(g,p,c)=>Math.max(0,(c.dc?Math.max(c.min,c.cost-c.dc(g,p)):c.cost)-(c.k=='s'&&cr(g,p)=='NT'?1:0)),swift=(g,p,c)=>c.kw.includes('Swift')||(c.k=='u'&&c.cost<=1&&cr(g,p)=='K');
+const cc=(g,p,c)=>Math.max(0,(c.dc?Math.max(c.min,c.cost-c.dc(g,p)):c.cost)-(c.k=='s'&&cr(g,p)=='NT'?1:0)),swift=(g,p,c)=>c.kw.includes('Swift')||(c.k=='u'&&c.cost<=2&&cr(g,p)=='K');
 // ---- helpers
 const nm=x=>C[x.c].name,gain=(x,k)=>{x.kx=(x.kx||[]).concat(k)},has=(x,k)=>C[x.c].kw.includes(k)||(x.kx&&x.kx.includes(k))||(k=='Twinstrike'&&!!x.tw)||(k=='Aloft'&&!!(x.ta||x.fl))||(k=='Breach'&&!!x.tb);
 const inPlay=(g,p,id,not)=>g.p[p].units.some(x=>x.c==id&&x!=not&&x.z!='C'&&x.hp>0);
@@ -313,12 +313,12 @@ function legal(g,p,pl,a){ // returns '' or the reason it cannot be done
 function setLine(g,p,z,ids){const q=g.p[p],L=q.units.filter(x=>x.z==z),k=x=>{const i=ids.indexOf(x.i);return i<0?99:i},N=L.map((x,i)=>[k(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);if(N.every((x,i)=>x==L[i]))return 0;let i=0;q.units=q.units.map(x=>x.z==z?N[i++]:x);return 1}
 const ZN={A:'Raid',D:'Guard',S:'Camp',C:'Council'};
 // end of turn part of a Creed or Pact
-function oath(g,p){const e=foe(p),k=cr(g,p);if(k=='N'&&cnt(g,p,'A'))bast(g,e,-2);
+function oath(g,p){const e=foe(p),k=cr(g,p);if(k=='N'&&cnt(g,p,'A'))bast(g,e,-3);
 if(k=='T'){const n=Math.min(3,g.p[p].sup);if(n)prime(g,p,n)}
-if(k=='O'){const t=IN(g,p,'S').sort((a,b)=>a.pow+a.hp-b.pow-b.hp)[0];if(t)buff(g,p,t,1,2)}
-if(k=='NR')IN(g,e,'ADS').forEach(x=>{if(x.fz)hurt(g,e,x,5)});
-if(k=='RO'&&cnt(g,p,'D')){const n=Math.min(5,cnt(g,p,'D'));resv(g,e,-n);bast(g,p,n)}
-if(k=='RK'&&g.init==e){const t=RU(g,IN(g,e,'S'));if(t){hurt(g,e,t,3);chill(g,e,t)}}
+if(k=='O'){const t=IN(g,p,'S').sort((a,b)=>a.pow+a.hp-b.pow-b.hp)[0];if(t)buff(g,p,t,2,2)}
+if(k=='NR')IN(g,e,'ADS').forEach(x=>{if(x.fz)hurt(g,e,x,4)});
+if(k=='RO'&&cnt(g,p,'D')){const n=Math.min(4,cnt(g,p,'D'));resv(g,e,-n);bast(g,p,n)}
+if(k=='RK'&&g.init==e){const t=RU(g,IN(g,e,'S'));if(t){hurt(g,e,t,2);chill(g,e,t)}}
 if(k=='OK'&&cnt(g,p,'A')&&cnt(g,p,'D')&&cnt(g,p,'S'))grow(g,p,'sh')}
 function resolve(g0,plans,rec){const g=clone(g0);g.ev=rec?[]:null;const od=[g.init,foe(g.init)];
  const pl=[0,1].map(p=>{const ok=[];for(const a of plans[p])if(!legal(g0,p,ok,a))ok.push(a);return ok});
@@ -328,7 +328,7 @@ function resolve(g0,plans,rec){const g=clone(g0);g.ev=rec?[]:null;const od=[g.in
  for(const p of od)for(const a of pl[p])if(a.t=='move'){const q=g.p[p],x=unit(g,p,a.i);const was=x.z;q.units=q.units.filter(y=>y!=x);x.z=a.z;q.units.push(x);say(g,`${nm(x)} ${was=='C'?'takes the field in':'moves to'} ${ZN[a.z]}.`,p,x.i,'move');if(was=='C'&&C[x.c].enter)C[x.c].enter(g,p,x)}
  const setAll=()=>[0,1].map(p=>{let ch=0;for(const z of'AD'){const o=pl[p].filter(a=>a.t=='ord'&&a.z==z).at(-1);if(o)ch|=setLine(g,p,z,o.ids)}return ch}).some(Boolean);if(setAll())ph('The lines are drawn up','line');
  const isO=(p,a)=>a.t=='ab'||(a.t=='play'&&C[card[p][a.i]].k=='o');if(pl.some((l,p)=>l.some(a=>a.t=='play'&&!isO(p,a))))ph('Reinforcements arrive','born');
- for(const p of od)for(const a of pl[p])if(a.t=='play'){const c=C[card[p][a.i]];if(c.k=='u'){const x=mk(g,c.id,a.z||'S');g.nid--;x.i=a.i;x.f=handC(g0,p,a.i).f;x.nw=1;if(cr(g,p)=='TO'){x.pow++;x.hp++;x.max++}if(cr(g,p)=='T'){x.hp+=2;x.max+=2}g.p[p].units.push(x);say(g,`${c.name} deploys to ${ZN[x.z]}.`,p,x.i,'born');if(c.enter)c.enter(g,p,x)}else if(c.k=='s'){g.p[p].sites.push({i:a.i,c:c.id});say(g,`${c.name} is raised.`,p,a.i,'born',c.id);if(cr(g,p)=='NT'){draw(g,p,1);bast(g,foe(p),-3)}}}
+ for(const p of od)for(const a of pl[p])if(a.t=='play'){const c=C[card[p][a.i]];if(c.k=='u'){const x=mk(g,c.id,a.z||'S');g.nid--;x.i=a.i;x.f=handC(g0,p,a.i).f;x.nw=1;if(cr(g,p)=='TO'){x.pow++;x.hp+=2;x.max+=2}if(cr(g,p)=='T'){x.pow++;x.hp+=2;x.max+=2}g.p[p].units.push(x);say(g,`${c.name} deploys to ${ZN[x.z]}.`,p,x.i,'born');if(c.enter)c.enter(g,p,x)}else if(c.k=='s'){g.p[p].sites.push({i:a.i,c:c.id});say(g,`${c.name} is raised.`,p,a.i,'born',c.id);if(cr(g,p)=='NT'){draw(g,p,1);bast(g,foe(p),-4)}}}
  setAll();
  const all2=[0,1].map(p=>pl[p].filter(a=>a.t=='ab'||(a.t=='play'&&C[card[p][a.i]].k=='o'))),isQ=(p,a)=>(a.t=='ab'?C[unit(g0,p,a.i)?.c]?.ab?.quick:C[card[p][a.i]].kw.includes('Quick'));
  for(const quick of[1,0]){const q2=[0,1].map(p=>all2[p].filter(a=>!!isQ(p,a)==!!quick));if(q2[0].length||q2[1].length)ph(quick?'Quick orders come first':'Orders are carried out','cast');
@@ -365,10 +365,13 @@ function worth(g,p){if(g.over!=null)return g.over==='draw'?-50:g.over==p?900:-90
 function think(g,p,lvl,r=Math.random){const pl=plan_(g,p,lvl,r);if(!lvl)return pl;const q=g.p[p],lf=()=>q.sup-spent(g,p,pl),ad=a=>{if(!legal(g,p,pl,a))pl.push(a)};if(!q.units.some(x=>x.c=='nt3'&&x.z!='C')){if(g.turn<8&&lf()>=LEVY)ad({t:'levy'});if(q.hand.length<8&&cr(g,p)!='T')ad({t:'draw'});const h=q.hand.filter(h=>!pl.some(a=>a.i==h.i)&&C[h.c].cost>q.sup+2).sort((a,b)=>C[b.c].cost-C[a.c].cost)[0];if(h)ad({t:'swap',i:h.i})}return pl}
 function plan_(g,p,lvl,r){g={...g,rng:Math.floor(r()*2**31)};// it does not get to see how the dice will fall
  const N=[16,45,150,420][lvl],M=[1,3,5,7][lvl];const e=foe(p);const opp=[[]];for(let i=1;i<=M;i++)opp.push(sample(g,e,r,false,[.75,.3,.55,.9,.15,.6,.45][i-1]));// Warlord and Eclipse picture your strongest visible replies, not random ones
- if(lvl>1){const mine=[[],sample(g,p,r,true,.6),sample(g,p,r,true,.3)],K=lvl>2?70:36,c=[];for(let i=0;i<K;i++){const o=sample(g,e,r,false,.1+.8*r());let v=0;for(const m of mine){const pp=[];pp[e]=o;pp[p]=m;v+=worth(resolve(g,pp),e)}c.push([v,o])}c.sort((a,b)=>b[0]-a[0]);opp.length=0;for(let i=0;i<M;i++)opp.push(c[Math.floor(i*(lvl>2?1.6:2.4))][1]);opp.push([])}
+ if(lvl>1){const mine=[[],sample(g,p,r,true,.6),sample(g,p,r,true,.3)],K=lvl>2?70:36,c=[];for(let i=0;i<K;i++){const o=sample(g,e,r,false,.1+.8*r());let v=0;for(const m of mine){const pp=[];pp[e]=o;pp[p]=m;v+=worth(resolve(g,pp),e)}c.push([v,o])}c.sort((a,b)=>b[0]-a[0]);opp.length=0;for(let i=0;i<M;i++)opp.push(c[Math.floor(i*2.4)][1]);opp.push([])}
  let best=[],bs=-1e9;const all=[];for(let i=0;i<N;i++){const pl=i?sample(g,p,r,true,.15+.75*r()):[];let sum=0,mn=1e9;for(const o of opp){const pp=[];pp[p]=pl;pp[e]=o;const v=worth(resolve(g,pp),p);sum+=v;mn=Math.min(mn,v)}const s=sum/opp.length+(lvl>1?.3:.35)*mn;all.push([s,pl]);if(s>bs){bs=s;best=pl}}if(lvl>1){ // polish the best few by changing one thing at a time
   all.sort((x,y)=>y[0]-x[0]);const score=pl=>{let sum=0,mn=1e9;for(const o of opp){const pp=[];pp[p]=pl;pp[e]=o;const v=worth(resolve(g,pp),p);sum+=v;mn=Math.min(mn,v)}return sum/opp.length+.3*mn};
-  for(const[,b0]of all.slice(0,lvl>2?4:2)){let cur=b0,cs=score(cur);for(let k=0;k<(lvl>2?70:24);k++){const m=cur.slice();if(m.length&&r()<.6)m.splice(Math.floor(r()*m.length),1);for(const a of sample(g,p,r,true,r()))if(r()<.5&&!legal(g,p,m,a))m.push(a);const v=score(m);if(v>cs){cs=v;cur=m}}if(cs>bs){bs=cs;best=cur}}return best}
+  const fin=[];for(const[,b0]of all.slice(0,lvl>2?4:2)){let cur=b0,cs=score(cur);for(let k=0;k<(lvl>2?70:24);k++){const m=cur.slice();if(m.length&&r()<.6)m.splice(Math.floor(r()*m.length),1);for(const a of sample(g,p,r,true,r()))if(r()<.5&&!legal(g,p,m,a))m.push(a);const v=score(m);if(v>cs){cs=v;cur=m}}fin.push(cur);if(cs>bs){bs=cs;best=cur}}
+  if(lvl>2){ // Eclipse checks its finalists again, against replies it did not plan for
+   for(const x of all.slice(4,8))fin.push(x[1]);const c=[];for(let i=0;i<40;i++){const o=sample(g,e,r,false,.1+.8*r());let v=0;for(const m of fin.slice(0,3)){const pp=[];pp[e]=o;pp[p]=m;v+=worth(resolve(g,pp),e)}c.push([v,o])}c.sort((a,b)=>b[0]-a[0]);const o2=opp.slice();for(let i=0;i<9;i++)o2.push(c[i*2][1]);bs=-1e9;for(const pl of fin){let sum=0,mn=1e9;for(const o of o2){const pp=[];pp[p]=pl;pp[e]=o;const v=worth(resolve(g,pp),p);sum+=v;mn=Math.min(mn,v)}const v=sum/o2.length+.3*mn;if(v>bs){bs=v;best=pl}}}
+  return best}
  if(!lvl){all.sort((x,y)=>y[0]-x[0]);return all[Math.floor(r()*r()*all.length*.7)][1]}return best}
 // opening hand: swap any cards once, before the first plan
 function redraw(g0,p,ids){const g=clone(g0),q=g.p[p],out=q.hand.filter(h=>ids.includes(h.i));q.hand=q.hand.filter(h=>!ids.includes(h.i));out.forEach(h=>q.deck.unshift(h.c+(h.f?'*':'')));draw(g,p,out.length);return g}
@@ -382,7 +385,7 @@ function check(d){const e=[];if(d.caps.length!=3)e.push('Choose three captains.'
 const D=(name,caps,s)=>({name,caps:caps.split(' '),cards:s.split(' ').flatMap(t=>t.includes(':')?Array(+t.split(':')[1]).fill(t.split(':')[0]):Array(+t[2]).fill(t.slice(0,2)))});
 const DECKS=[D('Noon Court: White Heat','n3 n4 n6','n13 n23 n33 n42 n52 n72 n81 n92 n28:2 n30:2 x12 x33 x42 x61'),
 D('Rime Choir: Slow Hymn','r2 r4 r6','r13 r22 r33 r42 r53 r73 r82 r93 x12 x22 x32 x53'),
-D('Tidewrights: High Water','t3 t4 t6','t13 t23 t32 t42 t52 t72 t28:2 t92 x12 x22 x33 x53 x62'),
+D('Tidewrights: High Water','t3 t4 t6','t13 t23 t32 t42 t52 t71 t28:3 t92 x12 x22 x33 x53 x62'),
 D('Hollow Orchard: Deep Root','o3 o2 o6','o13 o23 o32 o43 o52 o73 o82 o93 o25:2 x22 x33 x42'),
 D('Kiteborn: Storm Season','k3 k4 k6','k13 k23 k33 k42 k53 k73 k82 k93 x12 x32 x42 x62'),
 D('Ossuary Bank: Past Due','b2 b4 b6','b13 b23 b33 b42 b52 b72 b83 b92 x12 x33 x43 x22'),
@@ -391,6 +394,6 @@ D('Rime Choir: Hold Still','r20 r26 r31','r20:3 r22:2 r25:3 r29:2 r28:3 r26:2 r3
 D('Tidewrights: Second Shift','t21 t22 t31','t20:2 t21:2 t22:3 t23:3 t25:2 t27:3 t28:3 t29:2 t30:2 t33:2 t32:1 t36:1 t42 x22'),
 D('Hollow Orchard: Small Things','o2 o27 o31','o20:3 o24:2 o23:3 o25:3 o26:2 o27:2 o28:2 o30:3 o34:3 o72 o92 x33'),
 D('Kiteborn: West Wind','k21 k25 k31','k20:3 k21:3 k22:2 k25:2 k26:2 k27:3 k28:2 k29:2 k32:2 k33:2 k34:2 k36:1 k42 x25:2'),
-D('Ossuary Bank: Hostile Terms','b22 b26 b31','b13 b22:3 b24:3 b25:3 b27:3 b28:2 b29:2 b33 b32:2 b33:1 b36:1 b81 x33')];
+D('Ossuary Bank: Hostile Terms','b22 b26 b31','b13 b22:3 b24:3 b25:3 b27:3 b28:2 b29:2 b33 b32:2 b71 b36:1 b81 b42 b51')];
 R.DL={RULES:2,FAC,KW,C,LIST,ZN,newGame,resolve,legal,cost,spent,think,purity,allowed,check,DECKS,pw,arm,has,unit,handC,clone,zoneAfter,sample,redraw,hybrid,CREED,creed,cc,swift,LEVY,LVMAX,lead,capOk};
 })(typeof window=='undefined'?globalThis:window);
