@@ -1,7 +1,9 @@
 import json,sys,collections as K,math,glob
 import numpy as np
 tag,mode=sys.argv[1:3];full=len(sys.argv)>3
-G=[json.loads(l) for f in glob.glob(f'/root/dl/sim/{tag}.{mode}.*.jsonl') for l in open(f)]
+import os
+D=os.environ.get('SIM','/tmp/ft-sim')
+G=[json.loads(l) for f in glob.glob(f'{D}/{tag}.{mode}.*.jsonl') for l in open(f)]
 n=len(G);dec=[g for g in G if g['o'] in(0,1)]
 print(tag,mode,'games',n,'undecided/draw',n-len(dec),'| turns mean %.1f p10 %d p50 %d p90 %d'%((np.mean([g['t'] for g in G]),)+tuple(np.percentile([g['t'] for g in G],[10,50,90]))),'| ends',dict(K.Counter(g['how'] for g in G)),'| 1st-prio win %.1f%%'%(100*np.mean([g['o']==g['first'] for g in dec])),'| lead swaps %.2f'%np.mean([g['flips'] for g in G]))
 A=K.Counter()
@@ -39,7 +41,7 @@ if mode=='rnd':
         S[c]+=1
         WR[c][1]+=1;WR[c][0]+=(g['o']==p)
         if v==2:Pl[c]+=1
-  json.dump({c:[e,s,S[c],Pl[c]/max(1,S[c]),WR[c][0]/max(1,WR[c][1])] for e,s,c in cs},open(f'/root/dl/sim/{tag}.cards.json','w'))
+  json.dump({c:[e,s,S[c],Pl[c]/max(1,S[c]),WR[c][0]/max(1,WR[c][1])] for e,s,c in cs},open(f'{D}/{tag}.cards.json','w'))
   main=[x for x in cs if not x[2].startswith('cap:')];main.sort(reverse=True)
   f=lambda x:f"{x[2]} {x[0]:+.1f}±{x[1]:.1f} gih{100*WR[x[2]][0]/max(1,WR[x[2]][1]):.0f} pl{100*Pl[x[2]]/max(1,S[x[2]]):.0f}"
   print('TOP per-copy %pts:',' | '.join(map(f,main[:28])));print('BOTTOM:',' | '.join(map(f,main[-28:])))

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>First Tomorrow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%231c1030' stroke='%23ffc766' stroke-width='2'/%3E%3Cpath d='M11 25a9 9 0 0 1 18 0z' fill='%23ffc766'/%3E%3Cpath d='M4 25h32M9 30h22' stroke='%23f4ead6' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f0a14">
 <meta name="description" content="A strategy card game about six peoples fighting over the last strip of dusk, on the eve of the first sunrise in nine hundred years. Plan in secret, reveal together.">
 <meta property="og:title" content="First Tomorrow">
 <meta property="og:description" content="Plan in secret. Reveal together. A strategy card game on a world about to turn.">
@@ -35,7 +37,7 @@ dialog{border:0;background:var(--slab);color:var(--ink);padding:26px;max-width:m
 #msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);color:#22142a;font-weight:700;padding:10px 18px;z-index:80;max-width:92vw}
 @media(max-width:640px){h2{font-size:31px}.two{grid-template-columns:minmax(0,1fr)}.two>.card{max-width:260px}#top>b{font-size:23px}#top nav{order:5;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px;margin-inline:14px}.card{border-width:13px;border-image-width:13px}.card h4{font-size:15px}.card .ty{gap:5px}.card .ty::before,.card .ty::after{display:none}.card .ty span{white-space:nowrap}.own{font-size:13px;padding:1px 6px}.card .tx{font-size:13px}.bd{font-size:20px}.bd.pw{width:40px;height:44px;left:-15px}.bd.hl{width:42px;height:42px;right:-15px}.co{width:37px;height:37px;font-size:21px;left:-15px;top:-15px}}
 </style>
-<header id="top"><b>First Tomorrow</b><span id="mk"></span><button id="snd">Sound on</button><button id="acct">Sign in</button><nav id="nav" aria-label="Sections"></nav></header>
+<header id="top"><button id="brand" data-go="home" aria-label="First Tomorrow, home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bh"><path d="M0 0h40v25H0z"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="#1c1030" stroke="#ffc766" stroke-width="1.6"/><g clip-path="url(#bh)"><circle cx="20" cy="25" r="8.5" fill="#ffc766"/><path d="M20 12V7M11.5 15.5L8 12M28.5 15.5L32 12M7.5 23H4M32.5 23H36" stroke="#ff7a55" stroke-width="2.2" stroke-linecap="round"/></g><path d="M3 25h34M8 29.5h24M14 34h12" stroke="#f4ead6" stroke-width="1.7" stroke-linecap="round"/></svg><span>First Tomorrow</span></button><nav id="nav" aria-label="Sections"></nav><div id="tools"><span id="mk"></span><button id="snd" class="ib"></button><button id="acct" class="ib">Sign in</button><button id="exit" class="ib" data-go="home">Leave battle</button></div></header><nav id="tabs" aria-label="Main sections"></nav>
 <main id="main"></main>
 <style>
 .hero{position:relative;height:clamp(420px,46vw,600px);overflow:hidden;background:#0f0a14}.hero .sl{position:absolute;top:0;bottom:0;width:16%;background:50% 30%/cover;clip-path:polygon(24% 0,100% 0,76% 100%,0 100%);transition:filter .3s}.hero .sl:hover{filter:brightness(1.2)}.hero .sl span{position:absolute;left:8%;bottom:14px;font:400 17px "Rozha One",serif;background:#0f0a14;padding:3px 9px}.hero .in{position:absolute;left:max(16px,calc(50vw - 620px));top:clamp(20px,4vw,54px);background:#0f0a14;padding:20px 20px 24px 0;max-width:min(430px,27vw + 10px)}.hero h1{font-size:clamp(46px,7vw,82px);line-height:.95}
@@ -152,6 +154,7 @@ dialog{border:0;background:var(--slab);color:var(--ink);padding:26px;max-width:m
 .lanes .z{justify-content:safe center}.t .kw i{white-space:nowrap}@media(max-width:860px){.lanes .t .kw i{font-size:10px;line-height:13px;padding:0 3px 0 6px}}
 .lanes .z{counter-reset:ln}.lanes .z>.t{counter-increment:ln}.lanes .z>.t::before{content:counter(ln);position:absolute;z-index:2;left:2px;top:-5px;min-width:24px;height:24px;font:400 16px/24px "Rozha One",serif;text-align:center;color:#22142a;background:var(--gold);border-radius:50%;box-shadow:0 0 0 2px #0f0a14}@media(max-width:860px){.lanes .z>.t::before{min-width:18px;height:18px;font-size:12px;line-height:18px}}
 </style>
+<link rel="stylesheet" href="ui.css">
 <canvas id="pfx"></canvas><div id="pk" hidden></div><div id="fl"></div><div id="msg" role="status" hidden></div><dialog id="dlg"></dialog>
 <script src="engine.js"></script><script src="story.js"></script><script src="text.js"></script><script src="tale.js"></script><script src="pacts.js"></script><script src="ledger.js"></script><script src="account.js"></script><script src="net.js"></script><script src="app.js"></script>
 </body></html>
