@@ -65,7 +65,7 @@ u('b1','Bone Clerk',1,1,3,5,1,'Toll1','Arrives with +1 power and +1 health for e
 u('b2','Debt Collector',1,2,8,7,3,'','When it strikes the bastion, the enemy also loses 3 resolve.',{hit:(g,p)=>resv(g,foe(p),-3)});
 u('b3','Pallbearer',1,3,6,13,1,'','+1 power for each of your Fallen, up to 8.',{pb:(g,p)=>Math.min(8,g.p[p].dead.length)});
 u('b4','Marrow Auditor',2,4,12,16,5,'','Ability (1 supply): destroy another of your units. Draw a card and the enemy loses 5 resolve.',{ab:{cost:1,tg:'m',z:'ADS',no:1,go:(g,p,m,t)=>{kill(g,p,t);draw(g,p,1);resv(g,foe(p),-5)}}});
-u('b5','Vault Golem',2,5,21,22,7,'','End of turn: you lose 3 resolve.',{end:(g,p)=>resv(g,p,-3)});
+u('b5','Vault Golem',2,5,21,22,7,'','End of turn: you lose 2 resolve.',{end:(g,p)=>resv(g,p,-2)});
 u('b6','Madam Reliquary',3,5,10,16,7,'','When an enemy unit dies, they lose 3 more resolve.',{uq:1});
 o('b7','Foreclosure',2,7,'Take an enemy unit in Raid or Guard for yourself. It joins your Camp, and you lose 5 resolve. Leaders cannot be taken.',{tg:'e',z:'AD',nl:1,go:(g,p,t)=>{resv(g,p,-5);seize(g,p,t)}});
 o('b8','Final Notice',1,3,'The enemy loses 12 resolve.',{go:(g,p)=>resv(g,foe(p),-12)});
@@ -145,7 +145,7 @@ u('o24','Seed Carrier',1,2,5,7,2,'','When it dies, grow two Shoots in Camp.',{de
 u('o25','Briar Boar',1,3,12,11,5,'Breach','End of turn: it charges into Raid, wherever it is.',{end:(g,p,m)=>{if(m.z!='A'&&!m.fz&&cnt(g,p,'A')<7)shift(g,p,m,'A')}});
 u('o26','Hive Mother',1,3,8,13,5,'','When she survives a fight, grow a Shoot in Camp.',{live:(g,p)=>grow(g,p,'sh')});
 u('o27','Grove Warden',1,4,9,13,6,'','On arrival: your Shoots gain +2 power and +2 health.',{enter:(g,p)=>IN(g,p,'ADS').filter(x=>x.c=='sh').forEach(x=>buff(g,p,x,2,2))});
-u('o28','Fungal Shepherd',2,4,7,13,6,'','End of turn: your other units in Guard gain +1 power and +2 health.',{end:(g,p,m)=>IN(g,p,'D',m).forEach(x=>buff(g,p,x,1,2))});
+u('o28','Fungal Shepherd',2,4,7,13,6,'','End of turn: your other units in Guard gain +1 power and +1 health.',{end:(g,p,m)=>IN(g,p,'D',m).forEach(x=>buff(g,p,x,1,1))});
 u('o29','Old Man Alder',1,5,10,21,9,'Bulwark','End of turn: repair your bastion by 2.',{end:(g,p)=>bast(g,p,2)});
 u('o30','Walking Thicket',2,6,14,21,11,'Bloom1 Devour5','');
 u('o31','The Gardener',3,5,9,18,8,'','When another of your units dies, grow a Shoot in Camp.',{uq:1,ally:(g,p,m,x)=>{if(x.c!='sh')grow(g,p,'sh')}});
@@ -383,12 +383,12 @@ const allowed=(caps,c)=>{const m=purity(caps);return Object.entries(c.rq).every(
 const capOk=c=>c.k=='u'&&!c.tok&&(c.cost<6||!!c.uq);
 function check(d){const e=[];if(d.caps.length!=3)e.push('Choose three captains.');else if(new Set(d.caps.map(c=>c.replace('*',''))).size<3)e.push('Your three captains must be different cards.');if(d.caps.some(c=>!capOk(C[c.replace('*','')])))e.push('Only Leaders can be captains at cost 6 or more.');if(d.cards.length!=30)e.push(`${d.cards.length} of 30 cards.`);if(d.cards.some(c=>!allowed(d.caps,C[c])))e.push('Some cards need captains you do not have.');return e}
 const D=(name,caps,s)=>({name,caps:caps.split(' '),cards:s.split(' ').flatMap(t=>t.includes(':')?Array(+t.split(':')[1]).fill(t.split(':')[0]):Array(+t[2]).fill(t.slice(0,2)))});
-const DECKS=[D('Noon Court: White Heat','n3 n4 n6','n13 n23 n33 n42 n52 n92 n28:3 n30:3 n25:1 x12 x33 x42 x61'),
+const DECKS=[D('Noon Court: White Heat','n3 n4 n6','n13 n23 n33 n42 n52 n92 n28:2 n30:3 n25:1 x13 x33 x42 x61'),
 D('Rime Choir: Slow Hymn','r2 r4 r6','r13 r22 r33 r42 r53 r73 r82 r93 x12 x22 x32 x53'),
 D('Tidewrights: High Water','t3 t4 t6','t13 t23 t32 t42 t52 t71 t28:3 t92 x12 x22 x33 x53 x62'),
 D('Hollow Orchard: Deep Root','o3 o2 o6','o13 o23 o32 o43 o52 o73 o82 o93 o25:2 x22 x33 x42'),
 D('Kiteborn: Storm Season','k3 k4 k6','k13 k23 k33 k42 k53 k73 k82 k93 x12 x32 x42 x62'),
-D('Ossuary Bank: Past Due','b2 b4 b6','b13 b23 b33 b42 b52 b71 b83 b92 b25:3 x33 x43 x22'),
+D('Ossuary Bank: Past Due','b2 b4 b6','b13 b23 b33 b42 b52 b71 b83 b92 b25:3 b22:3 b26:2 x43'),
 D('Noon Court: Glass Parade','n21 n25 n32','n20:2 n22:3 n23:3 n3:2 n28:2 n30:2 n33:3 n34:2 n36:1 n12 n31:1 n52 x25:2 x43'),
 D('Rime Choir: Hold Still','r20 r26 r31','r20:3 r22:2 r25:3 r29:2 r28:3 r26:2 r33:3 r42 r33 r72 r82 r36:2 r51'),
 D('Tidewrights: Second Shift','t21 t22 t31','t20:2 t21:2 t22:3 t23:3 t25:2 t27:2 t28:2 t29:2 t30:2 t33:2 t32:1 t36:2 t42 x23'),
