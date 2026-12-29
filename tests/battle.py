@@ -16,7 +16,9 @@ try:
             if st.startswith('dlg:'): print(w,'steps',n,st[:120].replace('\n',' / '));break
             for sel in('[data-d=lock]','[data-d=skip]'):
                 q=g.locator(sel+':visible:enabled')
-                if q.count(): q.first.click(timeout=2000);g.wait_for_timeout(120)
+                try: # Skip can vanish as the replay ends
+                    if q.count(): q.first.click(timeout=2000);g.wait_for_timeout(120)
+                except Exception: pass
             g.wait_for_timeout(350)
         g.screenshot(path=f'/tmp/be_{w}.png');print(w,'overflow',g.evaluate('document.documentElement.scrollWidth-innerWidth'),'errors',er[:5])
 finally: sv.kill()
