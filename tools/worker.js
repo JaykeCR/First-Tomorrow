@@ -9,11 +9,11 @@ function rdeck(k){let caps;for(let t=0;;t++){const uc=(f)=>pick(LIST.filter(c=>c
  const want=[0,5,8,7,5,3,2,1],n={},cards=[];for(const c of caps)n[c]=1;const pool=LIST.filter(c=>DL.allowed(caps,c));const got=Array(8).fill(0);
  const weight=c=>c.f=='X'?.35:c.f2?1.6:1;let g=0;while(cards.length<30&&g++<5000){const c=pick(pool);if(r()>weight(c)/1.6)continue;if((n[c.id]||0)>=(c.uq?1:3))continue;const w=Math.min(7,c.cost);if(got[w]>=want[w]+(g>2500?9:0))continue;const units=cards.filter(x=>C[x].k=='u').length;if(c.k!='u'&&cards.length-units>=11)continue;const add=c.uq?1:Math.min(30-cards.length,1+Math.floor(r()*2));for(let i=0;i<add;i++){cards.push(c.id);n[c.id]=(n[c.id]||0)+1;got[w]++}}
  return{name:k,caps,cards,k}}
-const w=fs.createWriteStream(out);
+const fd=fs.openSync(out,'w'),w={write:x=>fs.writeSync(fd,x),end(){fs.closeSync(fd)}};
 const pairs=[];for(let i=0;i<DECKS.length;i++)for(let j=i+1;j<DECKS.length;j++)pairs.push([i,j]);
 for(let n=0;n<+N;n++){let a,b,A,B;if(mode=='pre'){[a,b]=pairs[(n+ +seed)%pairs.length];if(r()<.5)[a,b]=[b,a];A=DECKS[a];B=DECKS[b]}
  else{A=rdeck(KEYS[n%KEYS.length]);let k=pick(KEYS);while(k==A.k)k=pick(KEYS);B=rdeck(k);a=A.k;b=B.k}
- let g=DL.newGame({...A,name:'A'},{...B,name:'B'},Math.floor(r()*2**31));const first=g.init;const seen=[{},{}];const act={};let prev=null,lead=[];
+ let g=DL.newGame({...A,name:'A'},{...B,name:'B'},Math.floor(r()*2**31));for(const p of[0,1])g=DL.redraw(g,p,g.p[p].hand.filter(h=>DL.C[h.c].cost>4).map(h=>h.i));const first=g.init;const seen=[{},{}];const act={};let prev=null,lead=[];
  for(;g.over==null&&g.turn<45;){for(const p of[0,1])for(const h of g.p[p].hand)seen[p][h.c]=1;const P=[0,1].map(p=>DL.think(g,p,+lvl,r));for(const pl of P)for(const x of pl){if(x.t=='ord')continue;act[x.t]=(act[x.t]||0)+1}
   for(const p of[0,1])for(const x of P[p])if(x.t=='play'){const c=DL.handC(g,p,x.i)?.c;if(c)seen[p][c]=2}else if(x.t=='move'){const u=DL.unit(g,p,x.i);if(u&&u.z=='C')seen[p]['cap:'+u.c]=2}
   lead.push(Math.sign(Math.min(g.p[0].bast,g.p[0].res)-Math.min(g.p[1].bast,g.p[1].res)));g=DL.resolve(g,P)}

@@ -13,7 +13,7 @@ const viaClaude=(name,h)=>{let c=null,dead=false,mine=null;
  return{send(o){mine=o;c?.presence({r:o}).catch(()=>{})},close(){dead=true;c?.leave().catch(()=>{})}}};
 const viaTabs=(name,h)=>{const b=new BroadcastChannel('dusk-'+name);let mine=null,dead=false;const beat=()=>{if(mine&&!dead)b.postMessage(mine)};b.onmessage=e=>{const o=e.data;if(o?.bye)return h.gone(o.bye);h.on(o)};const t=setInterval(beat,1500);setTimeout(()=>dead||h.link('on'),20);
  return{send(o){mine=o;beat()},close(){if(dead)return;if(mine)b.postMessage({bye:mine.cid});dead=true;clearInterval(t);setTimeout(()=>b.close(),100)}}};
-const viaSupabase=(name,h)=>{const topic='realtime:ft-'+name;let ws=null,ref=0,join=null,up=false,mine=null,dead=false,back=0,timers=[];const seen=new Map();
+const viaSupabase=(name,h)=>{const topic='realtime:ft'+DL.RULES+'-'+name;let ws=null,ref=0,join=null,up=false,mine=null,dead=false,back=0,timers=[];const seen=new Map();
  const tx=(t,event,payload,jr)=>{if(ws?.readyState===1)ws.send(JSON.stringify({topic:t,event,payload,ref:String(++ref),join_ref:jr||null}))};
  const beat=()=>{if(up&&mine)tx(topic,'broadcast',{type:'broadcast',event:'dk',payload:mine},join)};
  const drop=()=>{timers.forEach(clearInterval);timers=[];up=false;if(!dead){h.link('off');setTimeout(open,Math.min(15000,1000*2**back++))}};
